@@ -15,6 +15,7 @@ locals {
     health_check_path = var.component == "frontend" ? "/" : "/health"
     listener_arn = var.component == "frontend" ? data.aws_ssm_parameter.frontend_alb_listener_arn.value : data.aws_ssm_parameter.backend_alb_listener_arn.value
     
-    host_context = var.component == "frontend" ? "${var.project_name}-${var.environment_name}.${var.domain_name}" : "${component}.backend-alb-${var.environment_name}.${var.domain_name}"
+    host_context = var.component == "frontend" ? "${var.project_name}-${var.environment_name}.${var.domain_name}" : "${var.component}.backend-alb-${var.environment_name}.${var.domain_name}"
+
 }
 
